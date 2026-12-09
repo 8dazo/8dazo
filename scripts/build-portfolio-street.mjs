@@ -38,58 +38,40 @@ const projectCss = projects
   })
   .join("\n");
 
-const projectMarkup = projects
-  .map(
-    (project, i) => `
-  <g class="readout project-${i + 1}" opacity="0">
-    <text x="70" y="-25" class="read-index">${esc(project.index)}</text>
-    <text x="135" y="-25" class="read-name">${esc(project.name)}</text>
-    <text x="${290 + Math.min(project.name.length * 17, 210)}" y="-25" class="read-tagline">${esc(project.tagline)}</text>
-  </g>`
-  )
-  .join("");
+const projectMarkup = projects.map((project, i) => `
+  <g class="readout project-${i + 1}" opacity="${i === 0 ? 1 : 0}">
+    <text x="40" y="98" class="name">${esc(project.name)}</text>
+    <text x="42" y="134" class="caption">${esc(project.tagline)}</text>
+  </g>`).join("");
 
-const readoutCss = `
-svg.sv-street{background:#FFFCF0;overflow:hidden}
-.readout{pointer-events:none}
-.read-index{fill:#C77E0A;font:600 22px ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;letter-spacing:4px}
-.read-name{fill:#16140E;font:650 34px Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-.read-tagline{fill:#8B8577;font:400 27px Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-.read-hint{fill:#8B8577;font:500 17px ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;letter-spacing:3px}
-.far{animation:sv-readme-far 142.5s linear infinite!important}
-.mid{animation:sv-readme-mid 41.8181818s linear infinite!important}
-.near{animation:sv-readme-near 17.2222222s linear infinite!important}
-@keyframes sv-readme-far{from{transform:translateX(0)}to{transform:translateX(-5700px)}}
-@keyframes sv-readme-mid{from{transform:translateX(0)}to{transform:translateX(-4600px)}}
-@keyframes sv-readme-near{from{transform:translateX(0)}to{transform:translateX(-3100px)}}
+const street = svgMatch[1]
+  .replace(/<svg[^>]*>/, '<svg x="0" y="160" width="1000" height="166" viewBox="0 0 1000 166" class="sv-street sv-street-view">')
+  .replace(/<g class="walker"[^>]*>/, '<g class="walker" transform="translate(250 136) scale(1.85)">');
+
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="326" viewBox="0 0 1000 326" role="img" aria-labelledby="title desc">
+<title id="title">Devansh Mahant’s project walk</title>
+<desc id="desc">A walker passes a moving cityscape beneath titles from my portfolio.</desc>
+<style><![CDATA[
+${sceneCss}
+.sv-street{margin:0}
+.sv-street > .far{animation:skyline 142.5s linear infinite}
+.sv-street > .mid{animation:buildings 41.82s linear infinite}
+.sv-street > .near{animation:pavement 17.22s linear infinite}
+@keyframes skyline{to{transform:translateX(-5700px)}}
+@keyframes buildings{to{transform:translateX(-4600px)}}
+@keyframes pavement{to{transform:translateX(-3100px)}}
+.name{fill:#25281e;font: bold 54px Georgia,serif}
+.caption{fill:#555744;font:23px system-ui,sans-serif}
+.label{fill:#73561a;font:600 15px monospace;letter-spacing:2px}
 ${projectCss}
-@media (prefers-reduced-motion:reduce){.far,.mid,.near,.readout,.walker *{animation-play-state:paused!important}}
-`;
-
-let svg = svgMatch[1];
-svg = svg.replace(
-  /<svg\s+([^>]*)>/,
-  '<svg xmlns="http://www.w3.org/2000/svg" class="sv-street sv-street-view" role="img" aria-labelledby="title desc" $1>'
-);
-svg = svg.replace(/viewBox="[^"]+"/, 'viewBox="0 -58 2320 209"');
-svg = svg.replace(
-  /<g class="walker"([^>]*)>/,
-  (_full, attrs) => {
-    const clean = attrs.replace(/\s+transform="[^"]*"/, "");
-    return `<g class="walker"${clean} transform="translate(300 136) scale(1.9)">`;
-  }
-);
-
-const title = `
-<title id="title">Devansh Mahant — selected projects</title>
-<desc id="desc">The actual animated walking street scene from devansh.aurat.ai, adapted to run inside a GitHub README.</desc>`;
-
-svg = svg.replace(/<svg([^>]*)>/, `<svg$1>${title}`);
-svg = svg.replace(
-  "</defs>",
-  `<style><![CDATA[\n${sceneCss}\n${readoutCss}\n]]></style></defs>${projectMarkup}\n<text x="1760" y="-25" class="read-hint">WALKING THROUGH THE WORK →</text>`
-);
-
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+]]></style>
+<rect width="1000" height="326" fill="#fffcf0"/>
+<circle cx="921" cy="74" r="39" fill="#f3b44a"/>
+<path d="M845 74h-21m156 0h20M921 16V2m0 129v16" stroke="#bb832a" stroke-width="2"/>
+<text x="42" y="38" class="label">SELECTED WORK / DEVANSH MAHANT</text>
+${projectMarkup}
+${street}
+</svg>`;
 fs.mkdirSync("assets", { recursive: true });
 fs.writeFileSync("assets/portfolio-street.svg", svg);
-console.log(`Generated assets/portfolio-street.svg from ${projects.length} portfolio projects.`);

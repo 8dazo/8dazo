@@ -27,6 +27,20 @@ jobs:
       - name: Build the actual portfolio street animation
         run: node scripts/build-portfolio-street.mjs
 
+      - name: Build contribution chart
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -o pipefail
+          gh api graphql -f login="$GITHUB_REPOSITORY_OWNER" -f query='
+            query($login: String!) {
+              user(login: $login) {
+                contributionsCollection {
+                  contributionCalendar { weeks { contributionDays { date contributionCount } } }
+                }
+              }
+            }' | node scripts/build-activity.mjs
+
       - name: Generate contribution snake
         uses: Platane/snk/svg-only@v3
         with:
