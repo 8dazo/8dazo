@@ -1,6 +1,6 @@
 # Devansh Mahant
 
-Senior software engineer at **Stride.AI**. I build tools for people shipping AI products, from session budgets for LLMs to image editors that run several models on one canvas.
+Senior software engineer at **Stride.AI**, based in Bengaluru. I build reliable AI systems and tools for people shipping AI products, from runtime controls and session budgets for LLMs to image editors that run several models on one canvas.
 
 [![Portfolio](assets/portfolio-badge.svg)](https://devansh.aurat.ai) [![LinkedIn](assets/linkedin-badge.svg)](https://linkedin.com/in/devansh-m12) [![Email](assets/email-badge.svg)](mailto:devansh21y@gmail.com)
 
@@ -18,9 +18,15 @@ Senior software engineer at **Stride.AI**. I build tools for people shipping AI 
 
 [Try Captar](https://captar.aurat.ai) · [Open Baelys](https://baelys.aurat.ai)
 
+## Research
+
+**[Airway](https://github.com/8dazo/airway)** — iterative spectral correction for speech reconstructed from compressed vocal tract geometry. The repository includes the manuscript, a Python reference implementation, paired evaluation results, and scripts to reproduce the analysis.
+
+[ORCID](https://orcid.org/0009-0003-2598-0666)
+
 ## Engineering interests
 
-I work across agent infrastructure, retrieval systems, and full-stack products. I also enjoy competitive programming. I’m an **ICPC regionalist** and ranked in the **top 0.3% on LeetCode**.
+I work across agent infrastructure, retrieval systems, and full-stack products, with a focus on permissions, guardrails, traces, evaluation, and human handoff for AI agents. I also enjoy competitive programming. I’m an **ICPC regionalist** and ranked in the **top 0.3% on LeetCode**.
 
 ## GitHub activity
 
