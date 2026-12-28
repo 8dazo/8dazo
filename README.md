@@ -22,7 +22,7 @@ Senior software engineer at **Stride.AI**, based in Bengaluru. I build reliable 
 
 **[Airway](https://github.com/8dazo/airway)** — iterative spectral correction for speech reconstructed from compressed vocal tract geometry. The repository includes the manuscript, a Python reference implementation, paired evaluation results, and scripts to reproduce the analysis.
 
-[ORCID](https://orcid.org/0009-0003-2598-0666)
+[Read the Airway manuscript](https://github.com/8dazo/airway/blob/main/paper/Airway.pdf) · [ORCID](https://orcid.org/0009-0003-2598-0666)
 
 ## Engineering interests
 
